@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP 服务 — Athena 文档</title>
-<meta name="description" content="通过内置 stdio MCP 服务将 Claude Code、Claude Desktop 或 Codex 接入 Athena。">
+<meta name="description" content="通过内置 stdio MCP 服务将 Claude Code、Claude Desktop 或 Codex 接入 Athena">
 <link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="/docs/docs.css">
 <script type="module" src="/docs/docs.js"></script>
@@ -26,7 +26,7 @@
         <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       </button>
-      <a class="docs-top-cta" href="/#download">下载</a>
+      <a class="docs-top-cta" href="/#download"><span>下载</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8.5M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg></a>
       <button id="docs-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="docs-sidebar">菜单</button>
     </nav>
   </div>
@@ -50,22 +50,25 @@
         <a href="/docs/zh/updates.html">更新与升级</a>
       </nav>
     </div>
-    <nav class="sidebar-nav">
-      <a href="/privacy">隐私说明（英文）</a>
-      <a href="/terms">使用条款（英文）</a>
-    </nav>
+    <div class="nav-group">
+      <div class="nav-group-label">关于 Athena</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/zh/privacy.html">隐私</a>
+        <a href="/docs/zh/terms.html">使用条款</a>
+      </nav>
+    </div>
   </aside>
 
   <main class="docs-content">
     <div class="breadcrumb"><a href="/docs/zh/">文档</a> <span>/</span> <span>MCP 服务</span></div>
     <h1>MCP 服务</h1>
-    <p class="docs-lead">通过本地 stdio 接入 Claude Code、Claude Desktop 或 Codex，并与已打开的 Athena 窗口实时同步。</p>
+    <p class="docs-lead">通过本地 stdio 接入 Claude Code、Claude Desktop 或 Codex，并与已打开的 Athena 窗口实时同步</p>
 
     <h2>启用服务</h2>
     <ol>
-      <li>在 Athena 中打开 <strong>扩展 → MCP</strong>。</li>
-      <li>开启 <strong>启用 MCP 服务</strong>。</li>
-      <li>复制对应客户端的配置片段。外部代理的修改会自动刷新到当前界面。</li>
+      <li>在 Athena 中打开 <strong>扩展 → MCP</strong></li>
+      <li>开启 <strong>启用 MCP 服务</strong></li>
+      <li>复制对应客户端的配置片段。外部代理的修改会自动刷新到当前界面</li>
     </ol>
 
     <h2>Claude Code</h2>

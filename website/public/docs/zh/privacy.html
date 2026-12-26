@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私 · Athena</title>
+<meta name="description" content="Athena 将工作区保存在你的 Mac 上，无需注册账户即可规划日常安排">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="module" src="/docs/docs.js"></script>
+</head>
+<body>
+<header class="docs-header">
+  <div class="docs-header-inner">
+    <a class="docs-brand" href="/">
+      <img src="/icon.png" width="24" height="24" alt="">
+      <span>Athena</span>
+      <span class="sep">/</span>
+      <span class="section">文档</span>
+    </a>
+    <nav class="docs-top-nav" aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="https://github.com/dianliyang/athena-releases/releases">版本发布</a>
+      <a class="lang-link" href="/privacy">EN</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题" title="切换浅色 / 深色模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a class="docs-top-cta" href="/#download"><span>下载</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8.5M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg></a>
+      <button id="docs-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="docs-sidebar">菜单</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="文档导航">
+    <div class="nav-group">
+      <div class="nav-group-label">指南</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/zh/">概览</a>
+        <a href="/docs/zh/getting-started.html">快速开始</a>
+        <a href="/docs/zh/features.html">工作区</a>
+      </nav>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">扩展与同步</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/zh/mcp.html">MCP 服务</a>
+        <a href="/docs/zh/integrations.html">存储与同步</a>
+        <a href="/docs/zh/updates.html">更新与升级</a>
+      </nav>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">关于 Athena</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/zh/privacy.html" aria-current="page">隐私</a>
+        <a href="/docs/zh/terms.html">使用条款</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="docs-content">
+    <div class="breadcrumb">Athena / 更新于 2026 年 12 月 26 日</div>
+    <h1>隐私</h1>
+    <p class="docs-lead">Athena 将工作区保存在你的 Mac 上，无需注册 Athena 账户即可规划日常安排</p>
+
+    <h2>在你的 Mac 上</h2>
+    <p>课程、阅读、运动、日程与会话记录保存在本地 SQLite 数据库中。Athena 也会在设备本地保存偏好设置、浏览器数据与连接信息。请妥善保护你的 Mac 及导出的 JSON 文件，任何能够访问导出文件的人都可以读取其中的内容</p>
+
+    <h2>数据何时离开你的 Mac</h2>
+    <ul>
+      <li>在 Mac 上，Athena 使用系统安全存储加密保存 Google 和 GitHub 登录令牌。备份是可读的 JSON 文件。日历同步会将事件详情发送至 Google 日历。使用 Google Drive 或 iCloud 云盘备份时，所选服务会存储工作区的 JSON 快照。GitHub 连接会在你授权的范围内读取账户与仓库信息</li>
+      <li>发送到 Kindle 时，文档与收发地址会经过你配置的邮件服务商及接收服务</li>
+      <li>打开链接或悬停预览时可能加载远程页面。获取网站图标可能向 DuckDuckGo 发送域名信息。查询论文时可能向 arXiv 发送标识信息</li>
+      <li>已连接的 MCP 客户端可以读取并修改工作区记录，并可能在其自身设置下将工具结果发送给 AI 服务商。连接前请仔细核对相关设置</li>
+    </ul>
+
+    <h2>网站与更新</h2>
+    <p>本网站由 Cloudflare 托管。浏览器仅在本地保存网站语言与文档主题偏好。下载页面与应用内检查更新功能会向 GitHub 请求版本信息并下载安装包，这些服务会收到你的 IP 地址与请求 URL 等网络信息。页面预览中使用的是虚构示例数据。详见 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> 与 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> 的隐私声明</p>
+
+    <h2>管理你的数据</h2>
+    <p>可在「设置 → 存储」中导出数据副本，在「设置」中解除账户连接并前往对应服务商撤销授权，或在「扩展」中关闭 MCP 服务并从客户端移除相关配置。上述操作不会删除第三方服务商已保存的副本</p>
+    <p>卸载应用时会保留数据文件夹。如需彻底移除本地工作区，请先退出 Athena 及所有 MCP 客户端，在备份好需要保留的文件后删除 <code>~/Library/Application Support/Athena</code>。另行导出的文件与云端备份请在对应位置手动删除</p>
+
+    <h2>联系与反馈</h2>
+    <p>如需帮助，请发邮件至 <a href="mailto:support@oili.dev">support@oili.dev</a>。也可以在 <a href="https://github.com/dianliyang/athena-releases/issues">GitHub</a> 提交公开问题。请勿发送密码、授权码或工作区文件</p>
+  </main>
+</div>
+</body>
+</html>

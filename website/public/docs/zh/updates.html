@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新与升级 — Athena 文档</title>
-<meta name="description" content="在 Athena 内检查更新并安全升级 macOS 客户端。">
+<meta name="description" content="在 Athena 内检查更新并安全升级 macOS 客户端">
 <link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="/docs/docs.css">
 <script type="module" src="/docs/docs.js"></script>
@@ -26,7 +26,7 @@
         <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       </button>
-      <a class="docs-top-cta" href="/#download">下载</a>
+      <a class="docs-top-cta" href="/#download"><span>下载</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8.5M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg></a>
       <button id="docs-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="docs-sidebar">菜单</button>
     </nav>
   </div>
@@ -50,33 +50,36 @@
         <a href="/docs/zh/updates.html" aria-current="page">更新与升级</a>
       </nav>
     </div>
-    <nav class="sidebar-nav">
-      <a href="/privacy">隐私说明（英文）</a>
-      <a href="/terms">使用条款（英文）</a>
-    </nav>
+    <div class="nav-group">
+      <div class="nav-group-label">关于 Athena</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/zh/privacy.html">隐私</a>
+        <a href="/docs/zh/terms.html">使用条款</a>
+      </nav>
+    </div>
   </aside>
 
   <main class="docs-content">
     <div class="breadcrumb"><a href="/docs/zh/">文档</a> <span>/</span> <span>更新与升级</span></div>
     <h1>更新与升级</h1>
-    <p class="docs-lead">可在应用内直接检查新版本，或访问 <a href="https://github.com/dianliyang/athena-releases/releases">GitHub Releases</a> 查看全部发布。</p>
+    <p class="docs-lead">可在应用内直接检查新版本，或访问 <a href="https://github.com/dianliyang/athena-releases/releases">GitHub Releases</a> 查看全部发布</p>
 
     <h2>应用内检查更新</h2>
     <ol>
-      <li>打开 <strong>设置 → 常规</strong>。</li>
-      <li>在 <strong>软件更新</strong> 下方点击 <strong>检查更新</strong>。</li>
-      <li>若有可用新版本，点击 <strong>下载更新</strong> 获取已签名的 DMG 安装包。</li>
+      <li>打开 <strong>设置 → 常规</strong></li>
+      <li>在 <strong>软件更新</strong> 下方点击 <strong>检查更新</strong></li>
+      <li>若有可用新版本，点击 <strong>下载更新</strong> 获取已签名的 DMG 安装包</li>
     </ol>
 
     <h2>通过 Homebrew 升级</h2>
-    <p>如果通过 Homebrew 安装，请退出 Athena，然后运行 <code>brew upgrade --cask dianliyang/tap/athena</code>。</p>
+    <p>如果通过 Homebrew 安装，请退出 Athena，然后运行 <code>brew upgrade --cask dianliyang/tap/athena</code></p>
     <h2>通过 DMG 升级</h2>
     <ol>
-      <li>退出正在运行的 Athena。</li>
-      <li>打开新的 DMG，将 <strong>Athena.app</strong> 拖入 <strong>应用程序</strong> 并选择 <strong>替换</strong>。</li>
-      <li>推出磁盘镜像并重新启动 Athena。</li>
+      <li>退出正在运行的 Athena</li>
+      <li>打开新的 DMG，将 <strong>Athena.app</strong> 拖入 <strong>应用程序</strong> 并选择 <strong>替换</strong></li>
+      <li>推出磁盘镜像并重新启动 Athena</li>
     </ol>
-    <p>位于 <code>~/Library/Application Support/Athena</code> 的本地数据会在升级过程中完整保留。</p>
+    <p>位于 <code>~/Library/Application Support/Athena</code> 的本地数据会在升级过程中完整保留</p>
 
     <nav class="docs-pager" aria-label="分页导航">
       <a href="/docs/zh/integrations.html">

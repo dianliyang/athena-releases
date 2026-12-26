@@ -6,7 +6,7 @@ Plan your semester around classes, assignments, reading, and workouts. Athena ke
 
 ## Install
 
-On macOS 12 or later, install with Homebrew.
+On macOS 13 or later, install with Homebrew.
 
 ```sh
 brew install --cask dianliyang/tap/athena

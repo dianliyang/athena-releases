@@ -21,7 +21,12 @@
     <nav class="docs-top-nav" aria-label="Site navigation">
       <a href="/">Home</a>
       <a href="https://github.com/dianliyang/athena-releases/releases">Releases</a>
-      <a class="docs-top-cta" href="/#download">Download</a>
+      <a class="lang-link" href="/docs/zh/privacy.html">中文</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle light/dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a class="docs-top-cta" href="/#download"><span>Download</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8.5M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg></a>
       <button id="docs-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="docs-sidebar">Menu</button>
     </nav>
   </div>
@@ -62,7 +67,7 @@
     <p>Courses, readings, workouts, schedules and session history live in a local SQLite database. Athena also keeps preferences, browser data and connection information on your device. Protect your Mac and any JSON exports you create. Anyone with access to an export can read its contents.</p>
     <h2>When data leaves your Mac</h2>
     <ul>
-      <li>Calendar sync sends event details to Google Calendar. Drive backups send workspace snapshots to your Google Drive. GitHub connections retrieve account and repository information within the access you grant.</li>
+      <li>On Mac, Athena encrypts stored Google and GitHub sign-in tokens using macOS secure storage. Backup files are readable JSON. Calendar sync sends event details to Google Calendar. When you back up to Google Drive or iCloud Drive, the selected provider stores a JSON snapshot of your workspace. GitHub connections retrieve account and repository information within the access you grant.</li>
       <li>Sending material to Kindle passes the document and delivery addresses through your configured mail provider and the receiving service.</li>
       <li>Opening links or hovering for previews can load remote pages. Site icons can send a domain name to DuckDuckGo. Looking up papers can send identifiers to arXiv.</li>
       <li>A connected MCP client can read and change workspace records. It may send tool results to an AI provider under its own settings. Review those settings before connecting.</li>
@@ -73,7 +78,7 @@
     <p>Export a copy in Settings → Storage. Disconnect accounts in Settings and revoke access with the provider. Disable the MCP server in Extensions and remove its configuration from your client. These steps do not delete copies a provider already holds.</p>
     <p>Removing the app leaves its data folder in place. To remove the local workspace, quit Athena and any MCP clients, then remove <code>~/Library/Application Support/Athena</code> only after saving anything you want to keep. Delete separate exports and remote backups where you saved them.</p>
     <h2>Questions</h2>
-    <p>Contact the maintainer through <a href="https://github.com/dianliyang/athena-releases/issues">Athena on GitHub</a>. Issues are public. Keep personal information, credentials and workspace files out of your post.</p>
+    <p>Email <a href="mailto:support@oili.dev">support@oili.dev</a> for help. You can also report public issues on <a href="https://github.com/dianliyang/athena-releases/issues">GitHub</a>. Please leave out passwords, authorization codes and workspace files.</p>
   </main>
 </div>
 </body>
