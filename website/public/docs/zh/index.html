@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athena 文档</title>
+<meta name="description" content="macOS 版 Athena 官方使用文档。">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="module" src="/docs/docs.js"></script>
+</head>
+<body>
+<header class="docs-header">
+  <div class="docs-header-inner">
+    <a class="docs-brand" href="/">
+      <img src="/icon.png" width="24" height="24" alt="">
+      <span>Athena</span>
+      <span class="sep">/</span>
+      <span class="section">文档</span>
+    </a>
+    <nav class="docs-top-nav" aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="https://github.com/dianliyang/athena-releases/releases">版本发布</a>
+      <a class="lang-link" href="/docs/">EN</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题" title="切换浅色 / 深色模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a class="docs-top-cta" href="/#download">下载</a>
+      <button id="docs-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="docs-sidebar">菜单</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="文档导航">
+    <div class="nav-group">
+      <div class="nav-group-label">指南</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/zh/" aria-current="page">概览</a>
+        <a href="/docs/zh/getting-started.html">快速开始</a>
+        <a href="/docs/zh/features.html">工作区</a>
+      </nav>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">扩展与同步</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/zh/mcp.html">MCP 服务</a>
+        <a href="/docs/zh/integrations.html">存储与同步</a>
+        <a href="/docs/zh/updates.html">更新与升级</a>
+      </nav>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/privacy">隐私说明（英文）</a>
+      <a href="/terms">使用条款（英文）</a>
+    </nav>
+  </aside>
+
+  <main class="docs-content">
+    <div class="breadcrumb">文档</div>
+    <h1>Athena 文档</h1>
+    <p class="docs-lead">了解如何在 macOS 上安装、配置并使用 Athena 管理课程、阅读、运动与日程。</p>
+
+    <div class="doc-grid">
+      <a class="doc-card" href="/docs/zh/getting-started.html">
+        <strong>快速开始</strong>
+        <span>系统要求、Homebrew、DMG 安装步骤与校验方式。</span>
+      </a>
+      <a class="doc-card" href="/docs/zh/features.html">
+        <strong>工作区</strong>
+        <span>概览、日历、学习、阅读、运动及个人资料。</span>
+      </a>
+      <a class="doc-card" href="/docs/zh/mcp.html">
+        <strong>MCP 服务</strong>
+        <span>通过 stdio 接入 Claude Code、Claude Desktop 或 Codex。</span>
+      </a>
+      <a class="doc-card" href="/docs/zh/integrations.html">
+        <strong>存储与同步</strong>
+        <span>本地 SQLite 路径、JSON 导出、Google 日历与备份。</span>
+      </a>
+      <a class="doc-card" href="/docs/zh/updates.html">
+        <strong>更新与升级</strong>
+        <span>在设置中检查更新并安全升级。</span>
+      </a>
+    </div>
+
+    <nav class="docs-pager" aria-label="分页导航">
+      <a class="next" href="/docs/zh/getting-started.html">
+        <span class="pager-dir">下一页</span>
+        <span class="pager-title">快速开始 →</span>
+      </a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

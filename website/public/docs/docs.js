@@ -1,3 +1,28 @@
+const isZh = document.documentElement.lang.toLowerCase().startsWith('zh')
+
+// Apply saved theme or system preference
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme)
+}
+
+const storedTheme = localStorage.getItem('athena-docs-theme')
+if (storedTheme === 'dark' || storedTheme === 'light') {
+  applyTheme(storedTheme)
+} else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  applyTheme('dark')
+} else {
+  applyTheme('light')
+}
+
+const themeBtn = document.querySelector('#theme-toggle')
+if (themeBtn) {
+  themeBtn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
+    applyTheme(next)
+    localStorage.setItem('athena-docs-theme', next)
+  })
+}
+
 const menuBtn = document.querySelector('#docs-menu-toggle')
 const sidebar = document.querySelector('#docs-sidebar')
 
@@ -8,6 +33,10 @@ if (menuBtn && sidebar) {
   })
 }
 
+const copyLabel = isZh ? '复制' : 'Copy'
+const copiedLabel = isZh ? '已复制' : 'Copied'
+const failedLabel = isZh ? '失败' : 'Failed'
+
 for (const button of document.querySelectorAll('.code-copy')) {
   button.addEventListener('click', async () => {
     const block = button.closest('.code-block')
@@ -15,18 +44,19 @@ for (const button of document.querySelectorAll('.code-copy')) {
     if (!code) return
     try {
       await navigator.clipboard.writeText(code)
-      button.textContent = 'Copied'
+      button.textContent = copiedLabel
       button.classList.add('is-copied')
       setTimeout(() => {
-        button.textContent = 'Copy'
+        button.textContent = copyLabel
         button.classList.remove('is-copied')
       }, 1500)
     } catch {
-      button.textContent = 'Failed'
+      button.textContent = failedLabel
     }
   })
 }
 
+// Auto-build right-hand TOC with scroll-spy
 const shell = document.querySelector('.docs-shell')
 const content = document.querySelector('.docs-content')
 const headings = content ? Array.from(content.querySelectorAll('h2')) : []
@@ -34,11 +64,11 @@ const headings = content ? Array.from(content.querySelectorAll('h2')) : []
 if (shell && headings.length > 0) {
   const toc = document.createElement('aside')
   toc.className = 'docs-toc'
-  toc.setAttribute('aria-label', 'On this page')
+  toc.setAttribute('aria-label', isZh ? '本页目录' : 'On this page')
 
   const label = document.createElement('div')
   label.className = 'docs-toc-label'
-  label.textContent = 'On this page'
+  label.textContent = isZh ? '本页目录' : 'On this page'
   toc.appendChild(label)
 
   const links = headings.map((h, i) => {
@@ -46,7 +76,7 @@ if (shell && headings.length > 0) {
       h.id = h.textContent
         .toLowerCase()
         .trim()
-        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, '-')
         .replace(/^-+|-+$/g, '') || `section-${i + 1}`
     }
     const a = document.createElement('a')

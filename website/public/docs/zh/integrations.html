@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>存储与同步 — Athena 文档</title>
+<meta name="description" content="Athena 的本地 SQLite 存储、JSON 导入导出、Google 日历同步与云备份说明。">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="module" src="/docs/docs.js"></script>
+</head>
+<body>
+<header class="docs-header">
+  <div class="docs-header-inner">
+    <a class="docs-brand" href="/">
+      <img src="/icon.png" width="24" height="24" alt="">
+      <span>Athena</span>
+      <span class="sep">/</span>
+      <span class="section">文档</span>
+    </a>
+    <nav class="docs-top-nav" aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="https://github.com/dianliyang/athena-releases/releases">版本发布</a>
+      <a class="lang-link" href="/docs/integrations.html">EN</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题" title="切换浅色 / 深色模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a class="docs-top-cta" href="/#download">下载</a>
+      <button id="docs-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="docs-sidebar">菜单</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="文档导航">
+    <div class="nav-group">
+      <div class="nav-group-label">指南</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/zh/">概览</a>
+        <a href="/docs/zh/getting-started.html">快速开始</a>
+        <a href="/docs/zh/features.html">工作区</a>
+      </nav>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">扩展与同步</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/zh/mcp.html">MCP 服务</a>
+        <a href="/docs/zh/integrations.html" aria-current="page">存储与同步</a>
+        <a href="/docs/zh/updates.html">更新与升级</a>
+      </nav>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/privacy">隐私说明（英文）</a>
+      <a href="/terms">使用条款（英文）</a>
+    </nav>
+  </aside>
+
+  <main class="docs-content">
+    <div class="breadcrumb"><a href="/docs/zh/">文档</a> <span>/</span> <span>存储与同步</span></div>
+    <h1>存储与同步</h1>
+    <p class="docs-lead">数据默认存储在本地 SQLite 数据库中，可按需使用导出与云端集成功能。</p>
+
+    <h2>数据库路径</h2>
+    <p>所有课程、阅读、运动、日程与偏好设置均存储在应用包之外：</p>
+    <div class="code-block">
+      <div class="code-block-bar">
+        <span>macOS</span>
+        <button class="code-copy" type="button">复制</button>
+      </div>
+      <pre><code>~/Library/Application Support/Athena</code></pre>
+    </div>
+    <p>升级时替换 <code>Athena.app</code> 不会删除或覆盖你的工作区数据。</p>
+
+    <h2>本地导入与导出</h2>
+    <p>打开 <strong>设置 → 存储</strong>，可将完整工作区导出为 JSON 快照，或从已有快照恢复。</p>
+
+    <h2>可选集成</h2>
+    <ul>
+      <li><strong>Google 日历：</strong>在 <strong>设置 → 连接</strong> 中同步进行中课程的日程。</li>
+      <li><strong>Google Drive：</strong>在 <strong>设置 → 存储</strong> 中保存和恢复云端备份快照。</li>
+    </ul>
+
+    <nav class="docs-pager" aria-label="分页导航">
+      <a href="/docs/zh/mcp.html">
+        <span class="pager-dir">上一页</span>
+        <span class="pager-title">← MCP 服务</span>
+      </a>
+      <a class="next" href="/docs/zh/updates.html">
+        <span class="pager-dir">下一页</span>
+        <span class="pager-title">更新与升级 →</span>
+      </a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

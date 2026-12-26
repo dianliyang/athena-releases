@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP 服务 — Athena 文档</title>
+<meta name="description" content="通过内置 stdio MCP 服务将 Claude Code、Claude Desktop 或 Codex 接入 Athena。">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="module" src="/docs/docs.js"></script>
+</head>
+<body>
+<header class="docs-header">
+  <div class="docs-header-inner">
+    <a class="docs-brand" href="/">
+      <img src="/icon.png" width="24" height="24" alt="">
+      <span>Athena</span>
+      <span class="sep">/</span>
+      <span class="section">文档</span>
+    </a>
+    <nav class="docs-top-nav" aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="https://github.com/dianliyang/athena-releases/releases">版本发布</a>
+      <a class="lang-link" href="/docs/mcp.html">EN</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题" title="切换浅色 / 深色模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a class="docs-top-cta" href="/#download">下载</a>
+      <button id="docs-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="docs-sidebar">菜单</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="文档导航">
+    <div class="nav-group">
+      <div class="nav-group-label">指南</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/zh/">概览</a>
+        <a href="/docs/zh/getting-started.html">快速开始</a>
+        <a href="/docs/zh/features.html">工作区</a>
+      </nav>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">扩展与同步</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/zh/mcp.html" aria-current="page">MCP 服务</a>
+        <a href="/docs/zh/integrations.html">存储与同步</a>
+        <a href="/docs/zh/updates.html">更新与升级</a>
+      </nav>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/privacy">隐私说明（英文）</a>
+      <a href="/terms">使用条款（英文）</a>
+    </nav>
+  </aside>
+
+  <main class="docs-content">
+    <div class="breadcrumb"><a href="/docs/zh/">文档</a> <span>/</span> <span>MCP 服务</span></div>
+    <h1>MCP 服务</h1>
+    <p class="docs-lead">通过本地 stdio 接入 Claude Code、Claude Desktop 或 Codex，并与已打开的 Athena 窗口实时同步。</p>
+
+    <h2>启用服务</h2>
+    <ol>
+      <li>在 Athena 中打开 <strong>扩展 → MCP</strong>。</li>
+      <li>开启 <strong>启用 MCP 服务</strong>。</li>
+      <li>复制对应客户端的配置片段。外部代理的修改会自动刷新到当前界面。</li>
+    </ol>
+
+    <h2>Claude Code</h2>
+    <div class="code-block">
+      <div class="code-block-bar">
+        <span>Terminal</span>
+        <button class="code-copy" type="button">复制</button>
+      </div>
+      <pre><code>claude mcp add athena \
+  -e ATHENA_USER_DATA_DIR="$HOME/Library/Application Support/Athena" \
+  -e ELECTRON_RUN_AS_NODE=1 \
+  -- /Applications/Athena.app/Contents/MacOS/Athena \
+  /Applications/Athena.app/Contents/Resources/app.asar/dist-electron/mcp-server.js</code></pre>
+    </div>
+
+    <h2>Claude Desktop</h2>
+    <p>将以下配置添加到 <code>~/Library/Application Support/Claude/claude_desktop_config.json</code>：</p>
+    <div class="code-block">
+      <div class="code-block-bar">
+        <span>claude_desktop_config.json</span>
+        <button class="code-copy" type="button">复制</button>
+      </div>
+      <pre><code>{
+  "mcpServers": {
+    "athena": {
+      "command": "/Applications/Athena.app/Contents/MacOS/Athena",
+      "args": [
+        "/Applications/Athena.app/Contents/Resources/app.asar/dist-electron/mcp-server.js"
+      ],
+      "env": {
+        "ATHENA_USER_DATA_DIR": "/Users/&lt;you&gt;/Library/Application Support/Athena",
+        "ELECTRON_RUN_AS_NODE": "1"
+      }
+    }
+  }
+}</code></pre>
+    </div>
+
+    <h2>Codex</h2>
+    <div class="code-block">
+      <div class="code-block-bar">
+        <span>Terminal</span>
+        <button class="code-copy" type="button">复制</button>
+      </div>
+      <pre><code>codex mcp add athena \
+  --env ATHENA_USER_DATA_DIR="$HOME/Library/Application Support/Athena" \
+  --env ELECTRON_RUN_AS_NODE=1 \
+  -- /Applications/Athena.app/Contents/MacOS/Athena \
+  /Applications/Athena.app/Contents/Resources/app.asar/dist-electron/mcp-server.js</code></pre>
+    </div>
+
+    <h2>可用工具</h2>
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>分组</th>
+          <th>能力</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>概览</strong></td><td><code>athena_get_overview</code>、<code>athena_get_agenda</code>、<code>athena_get_analytics</code>、<code>athena_search</code></td></tr>
+        <tr><td><strong>学习</strong></td><td>课程增删改查、更新大纲、维护任务、添加资源、追加笔记</td></tr>
+        <tr><td><strong>阅读</strong></td><td>阅读条目增删改查、标记完成、追加阅读笔记</td></tr>
+        <tr><td><strong>运动</strong></td><td>训练计划增删改查</td></tr>
+        <tr><td><strong>日程与会话</strong></td><td>日程与会话增删改查、批量更新会话</td></tr>
+        <tr><td><strong>日常与导出</strong></td><td>日常惯例管理、导出完整工作区数据</td></tr>
+      </tbody>
+    </table>
+
+    <nav class="docs-pager" aria-label="分页导航">
+      <a href="/docs/zh/features.html">
+        <span class="pager-dir">上一页</span>
+        <span class="pager-title">← 工作区</span>
+      </a>
+      <a class="next" href="/docs/zh/integrations.html">
+        <span class="pager-dir">下一页</span>
+        <span class="pager-title">存储与同步 →</span>
+      </a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>
