@@ -18,8 +18,13 @@ const themeBtn = document.querySelector('#theme-toggle')
 if (themeBtn) {
   themeBtn.addEventListener('click', () => {
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
-    applyTheme(next)
     localStorage.setItem('athena-docs-theme', next)
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (document.startViewTransition && !prefersReduced) {
+      document.startViewTransition(() => applyTheme(next))
+    } else {
+      applyTheme(next)
+    }
   })
 }
 

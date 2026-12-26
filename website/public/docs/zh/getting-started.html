@@ -68,10 +68,12 @@
     </ul>
 
     <h2>通过 Homebrew 安装</h2>
-    <p>在终端运行以下命令，Homebrew 会自动选择适合的版本。</p>
+    <p>请先查看<a href="https://github.com/dianliyang/homebrew-tap/blob/main/Casks/athena.rb">安装脚本</a>，确认信任后在终端运行以下命令。如果 Homebrew 没有 trust 命令，请跳过第二行。</p>
     <div class="code-block">
       <div class="code-block-bar"><span>终端</span><button class="code-copy" type="button">复制</button></div>
-      <pre><code>brew install --cask dianliyang/tap/athena</code></pre>
+      <pre><code>brew tap dianliyang/tap
+brew trust --cask dianliyang/tap/athena
+brew install --cask dianliyang/tap/athena</code></pre>
     </div>
     <h2>通过 DMG 安装</h2>
     <ol>

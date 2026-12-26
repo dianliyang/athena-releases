@@ -21,12 +21,15 @@
       <img src="/icon.png" width="22" height="22" alt="">
       <span>Athena</span>
     </a>
-    <div class="topbar-date" id="live-date" aria-hidden="true">Mac · Apple silicon and Intel</div>
     <nav class="topnav" aria-label="Primary">
-      <a href="#day">Day</a>
-      <a href="#specs">Specs</a>
-      <a href="/docs/">Docs</a>
-      <a class="topnav-dl" id="header-download" href="#download">Download</a>
+      <a href="#day" data-i18n="nav.day">Day</a>
+      <a href="#specs" data-i18n="nav.specs">Specs</a>
+      <a href="/docs/" data-i18n="nav.docs" data-doc-link="/docs/">Docs</a>
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">中文</button>
+      <a class="topnav-dl" id="header-download" href="#download">
+        <span data-i18n="nav.download">Download</span>
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8.5M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg>
+      </a>
     </nav>
   </div>
 </header>
@@ -35,18 +38,18 @@
   <section class="opening">
     <div class="container opening-inner">
       <h1 class="display">
-        <span class="ink">Plan the term.</span>
-        <span class="mute">Keep the day.</span>
+        <span class="ink" data-i18n="hero.line1">Plan the term.</span>
+        <span class="mute" data-i18n="hero.line2">Keep the day.</span>
       </h1>
-      <p class="subtitle">Courses, readings, workouts, and schedules in one local-first Mac app.</p>
+      <p class="subtitle" data-i18n="hero.subtitle">Courses, readings, workouts, and schedules in one local-first Mac app.</p>
       <div class="cta-row">
         <a class="dl-btn" id="hero-download" href="#download">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.2 12.6c0-2 1.1-3.5 2.8-4.5-1-1.4-2.6-2.3-4.4-2.3-1.9-.2-3.6 1.1-4.4 1.1-.9 0-2.3-1.1-3.8-1-2 .1-3.9 1.2-5 3.2-2.1 3.8-.5 9.2 1.5 12 1 1.4 2.1 2.7 3.6 2.6 1.4 0 2-1 3.9-1 1.8 0 2.4 1 4 1s2.7-1.4 3.6-2.8c.8-1 1.3-2.2 1.7-3.4-2.2-1-3.5-2.8-3.5-4.9zM14.4 4c.9-1.1 1.5-2.6 1.3-4-1.3.1-2.9 1-3.8 2-.8.9-1.5 2.4-1.3 3.8 1.5.1 2.9-.7 3.8-1.8z"/></svg>
-          <span id="hero-download-label">Download for Mac</span>
+          <span id="hero-download-label" data-i18n="hero.cta">Download for Mac</span>
         </a>
-        <a class="quiet-link" href="/docs/">Documentation</a>
+        <a class="quiet-link" href="/docs/" data-i18n="hero.docs" data-doc-link="/docs/">Documentation</a>
       </div>
-      <p class="version-line" id="hero-meta">macOS 12 or later · Apple silicon and Intel</p>
+      <p class="version-line" id="hero-meta" data-i18n="hero.meta">macOS 12 or later · Apple silicon and Intel</p>
     </div>
   </section>
 
@@ -69,7 +72,7 @@
           <button class="hotspot" data-app-view="reading" aria-label="Show Readings"></button>
           <button class="hotspot" data-app-view="plugin" aria-label="Show Extensions"></button>
           <button class="hotspot" data-app-view="settings" aria-label="Show Settings"></button>
-          <a class="hotspot help-link" href="/docs/" aria-label="Help"></a>
+          <a class="hotspot help-link" data-doc-link="/docs/" href="/docs/" aria-label="Help"></a>
         </div>
       </div>
 
@@ -93,8 +96,8 @@
   <section class="day-section" id="day" aria-label="Interactive daily schedule">
     <div class="container">
       <div class="section-intro">
-        <h2>Everything shares one clock.</h2>
-        <p>Scrub across a day to see how lectures, readings, and training coexist on a single timeline.</p>
+        <h2 data-i18n="day.title">Everything shares one clock.</h2>
+        <p data-i18n="day.sub">Scrub across a day to see how lectures, readings, and training coexist on a single timeline.</p>
       </div>
 
       <div class="day-instrument">
@@ -132,19 +135,19 @@
 
         <div class="inspector">
           <div class="inspector-cell">
-            <span class="cell-label">Kind</span>
+            <span class="cell-label" data-i18n="day.kind">Kind</span>
             <span class="cell-value" id="ins-kind">Lecture · MTH 101</span>
           </div>
           <div class="inspector-cell">
-            <span class="cell-label">Time</span>
+            <span class="cell-label" data-i18n="day.time">Time</span>
             <span class="cell-value" id="ins-time">09:00 – 10:30</span>
           </div>
           <div class="inspector-cell">
-            <span class="cell-label">Location</span>
+            <span class="cell-label" data-i18n="day.location">Location</span>
             <span class="cell-value" id="ins-location">Room 104</span>
           </div>
           <div class="inspector-cell">
-            <span class="cell-label">Next</span>
+            <span class="cell-label" data-i18n="day.next">Next</span>
             <span class="cell-value" id="ins-next">Problem set 4 · Oct 16</span>
           </div>
         </div>
@@ -155,22 +158,22 @@
   <section class="two-up" id="specs">
     <div class="container two-up-grid">
       <div class="spec-col">
-        <h2>Built local-first.</h2>
+        <h2 data-i18n="specs.title">Built local-first.</h2>
         <dl class="spec-list">
-          <div><dt>Storage</dt><dd>SQLite on disk</dd></div>
-          <div><dt>Location</dt><dd><code>~/Library/Application Support/Athena</code></dd></div>
-          <div><dt>Offline</dt><dd>Full workspace &amp; PDFs</dd></div>
-          <div><dt>Export</dt><dd>Portable JSON snapshots</dd></div>
-          <div><dt>Integrations</dt><dd>Google Calendar · Drive · GitHub</dd></div>
-          <div><dt>Languages</dt><dd>9 built-in locales</dd></div>
-          <div><dt>Updates</dt><dd>In-app check · Signed DMG · Homebrew</dd></div>
+          <div><dt data-i18n="specs.storage">Storage</dt><dd data-i18n="specs.storageVal">SQLite on disk</dd></div>
+          <div><dt data-i18n="specs.location">Location</dt><dd><code>~/Library/Application Support/Athena</code></dd></div>
+          <div><dt data-i18n="specs.offline">Offline</dt><dd data-i18n="specs.offlineVal">Full workspace &amp; PDFs</dd></div>
+          <div><dt data-i18n="specs.export">Export</dt><dd data-i18n="specs.exportVal">Portable JSON snapshots</dd></div>
+          <div><dt data-i18n="specs.integrations">Integrations</dt><dd>Google Calendar · Drive · GitHub</dd></div>
+          <div><dt data-i18n="specs.languages">Languages</dt><dd data-i18n="specs.languagesVal">9 built-in locales</dd></div>
+          <div><dt data-i18n="specs.updates">Updates</dt><dd data-i18n="specs.updatesVal">In-app check · Signed DMG · Homebrew</dd></div>
         </dl>
       </div>
 
       <div class="mcp-col" id="mcp">
         <div class="mcp-head">
-          <h2>Local MCP server.</h2>
-          <a class="quiet-link" href="/docs/mcp.html">Setup guide</a>
+          <h2 data-i18n="mcp.title">Local MCP server.</h2>
+          <a class="quiet-link" href="/docs/mcp.html" data-i18n="mcp.guide" data-doc-link="/docs/mcp.html">Setup guide</a>
         </div>
         <div class="terminal">
           <div class="terminal-bar">
@@ -179,7 +182,7 @@
               <button role="tab" aria-selected="false" data-client="claude-desktop">Claude Desktop</button>
               <button role="tab" aria-selected="false" data-client="codex">Codex</button>
             </div>
-            <button class="copy-btn" id="copy-snippet" type="button">Copy</button>
+            <button class="copy-btn" id="copy-snippet" type="button" data-i18n="mcp.copy">Copy</button>
           </div>
           <pre><code id="mcp-snippet">claude mcp add athena \
   -e ATHENA_USER_DATA_DIR="$HOME/Library/Application Support/Athena" \
@@ -187,7 +190,7 @@
   -- /Applications/Athena.app/Contents/MacOS/Athena \
   /Applications/Athena.app/Contents/Resources/app.asar/dist-electron/mcp-server.js</code></pre>
         </div>
-        <p class="mcp-foot">Enable in Extensions → MCP. Reads and writes sync live to the open window over local stdio.</p>
+        <p class="mcp-foot" data-i18n="mcp.foot">Enable in Extensions → MCP. Reads and writes sync live to the open window over local stdio.</p>
       </div>
     </div>
   </section>
@@ -195,34 +198,34 @@
   <section class="index-section" id="reference">
     <div class="container index-grid">
       <div>
-        <h2>Documentation</h2>
+        <h2 data-i18n="docs.title">Documentation</h2>
         <nav class="toc" aria-label="Documentation index">
-          <a href="/docs/getting-started.html"><span class="toc-num">01</span><span class="toc-name">Getting Started</span><span class="toc-arrow">→</span></a>
-          <a href="/docs/features.html"><span class="toc-num">02</span><span class="toc-name">Workspace</span><span class="toc-arrow">→</span></a>
-          <a href="/docs/mcp.html"><span class="toc-num">03</span><span class="toc-name">MCP Server</span><span class="toc-arrow">→</span></a>
-          <a href="/docs/integrations.html"><span class="toc-num">04</span><span class="toc-name">Storage &amp; Sync</span><span class="toc-arrow">→</span></a>
-          <a href="/docs/updates.html"><span class="toc-num">05</span><span class="toc-name">Updates</span><span class="toc-arrow">→</span></a>
+          <a href="/docs/getting-started.html" data-doc-link="/docs/getting-started.html"><span class="toc-num">01</span><span class="toc-name" data-i18n="docs.start">Getting Started</span><span class="toc-arrow">→</span></a>
+          <a href="/docs/features.html" data-doc-link="/docs/features.html"><span class="toc-num">02</span><span class="toc-name" data-i18n="docs.workspace">Workspace</span><span class="toc-arrow">→</span></a>
+          <a href="/docs/mcp.html" data-doc-link="/docs/mcp.html"><span class="toc-num">03</span><span class="toc-name" data-i18n="docs.mcp">MCP Server</span><span class="toc-arrow">→</span></a>
+          <a href="/docs/integrations.html" data-doc-link="/docs/integrations.html"><span class="toc-num">04</span><span class="toc-name" data-i18n="docs.storage">Storage &amp; Sync</span><span class="toc-arrow">→</span></a>
+          <a href="/docs/updates.html" data-doc-link="/docs/updates.html"><span class="toc-num">05</span><span class="toc-name" data-i18n="docs.updates">Updates</span><span class="toc-arrow">→</span></a>
         </nav>
       </div>
 
       <div>
-        <h2>Questions</h2>
+        <h2 data-i18n="faq.title">Questions</h2>
         <div class="faq-list">
           <details>
-            <summary>Which Macs can run Athena?</summary>
-            <p>Apple silicon and Intel Macs running macOS 12 Monterey or later.</p>
+            <summary data-i18n="faq.q1">Which Macs can run Athena?</summary>
+            <p data-i18n="faq.a1">Apple silicon and Intel Macs running macOS 12 Monterey or later.</p>
           </details>
           <details>
-            <summary>Is my data uploaded anywhere?</summary>
-            <p>Athena stores your workspace locally. Backups, connected accounts, links and MCP clients can share data. See the <a href="/privacy">privacy notice</a>.</p>
+            <summary data-i18n="faq.q2">Is my data uploaded anywhere?</summary>
+            <p data-i18n-html="faq.a2">Athena stores your workspace locally. Backups, connected accounts, links and MCP clients can share data. See the <a href="/privacy">privacy notice</a>.</p>
           </details>
           <details>
-            <summary>How do updates work?</summary>
-            <p>Open Settings → General and click Check for Updates. Replacing Athena.app leaves your local database intact.</p>
+            <summary data-i18n="faq.q3">How do updates work?</summary>
+            <p data-i18n="faq.a3">Open Settings → General and click Check for Updates. Replacing Athena.app leaves your local database intact.</p>
           </details>
           <details>
-            <summary>Can I verify the installer?</summary>
-            <p>Yes. Builds are signed with Developer ID, notarized by Apple, and published with SHA-256 checksums.</p>
+            <summary data-i18n="faq.q4">Can I verify the installer?</summary>
+            <p data-i18n="faq.a4">Yes. Builds are signed with Developer ID, notarized by Apple, and published with SHA-256 checksums.</p>
           </details>
         </div>
       </div>
@@ -233,15 +236,15 @@
     <div class="atmosphere atmosphere-bottom" aria-hidden="true"></div>
     <div class="container closing-inner">
       <img src="/icon.png" width="68" height="68" alt="">
-      <h2>Athena for Mac</h2>
-      <p id="availability">Apple silicon and Intel · macOS 12 or later</p>
+      <h2 data-i18n="dl.title">Athena for Mac</h2>
+      <p id="availability" data-i18n="dl.availability">Apple silicon and Intel · macOS 12 or later</p>
       <div class="cta-row">
-        <a class="dl-btn" id="arm64" href="https://github.com/dianliyang/athena-releases/releases/download/v1.1.0/Athena-1.1.0-mac-arm64.dmg">Apple silicon DMG</a>
-        <a class="dl-btn" id="x64" href="https://github.com/dianliyang/athena-releases/releases/download/v1.1.0/Athena-1.1.0-mac-x64.dmg">Intel DMG</a>
+        <a class="dl-btn" id="arm64" href="https://github.com/dianliyang/athena-releases/releases/download/v1.1.0/Athena-1.1.0-mac-arm64.dmg" data-i18n="dl.arm64">Apple silicon DMG</a>
+        <a class="dl-btn" id="x64" href="https://github.com/dianliyang/athena-releases/releases/download/v1.1.0/Athena-1.1.0-mac-x64.dmg" data-i18n="dl.x64">Intel DMG</a>
       </div>
-      <p class="brew">Or install with Homebrew<br><code>brew install --cask dianliyang/tap/athena</code></p>
+      <p class="brew"><span data-i18n="dl.brew">Or install with Homebrew</span><br><code>brew tap dianliyang/tap<br>brew trust --cask dianliyang/tap/athena<br>brew install --cask dianliyang/tap/athena</code></p>
       <div class="release-links">
-        <a id="notes" href="https://github.com/dianliyang/athena-releases/releases/latest">Release notes and SHA-256 checksums</a>
+        <a id="notes" href="https://github.com/dianliyang/athena-releases/releases/latest" data-i18n="dl.notes">Release notes and SHA-256 checksums</a>
       </div>
     </div>
   </section>
@@ -251,12 +254,12 @@
   <div class="container footer-inner">
     <span>Athena</span>
     <div class="footer-links">
-      <a href="/docs/">Docs</a>
-      <a href="https://github.com/dianliyang/athena-releases/releases">Releases</a>
+      <a href="/docs/" data-i18n="footer.docs" data-doc-link="/docs/">Docs</a>
+      <a href="https://github.com/dianliyang/athena-releases/releases" data-i18n="footer.releases">Releases</a>
       <a href="https://github.com/dianliyang/athena-releases">GitHub</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms of Use</a>
-      <a href="#top">Top</a>
+      <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+      <a href="/terms" data-i18n="footer.terms">Terms of Use</a>
+      <a href="#top" data-i18n="footer.top">Top</a>
     </div>
   </div>
 </footer>

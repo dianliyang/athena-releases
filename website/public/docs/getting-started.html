@@ -71,10 +71,12 @@
     </ul>
 
     <h2>Install with Homebrew</h2>
-    <p>Run this command in Terminal. The Athena tap selects the installer for your Mac.</p>
+    <p>Review <a href="https://github.com/dianliyang/homebrew-tap/blob/main/Casks/athena.rb">the cask</a> before granting trust. Run these commands in Terminal. If your Homebrew version has no trust command, skip the second line. The Athena tap selects the installer for your Mac.</p>
     <div class="code-block">
       <div class="code-block-bar"><span>Terminal</span><button class="code-copy" type="button">Copy</button></div>
-      <pre><code>brew install --cask dianliyang/tap/athena</code></pre>
+      <pre><code>brew tap dianliyang/tap
+brew trust --cask dianliyang/tap/athena
+brew install --cask dianliyang/tap/athena</code></pre>
     </div>
     <h2>Install from a disk image</h2>
     <ol>

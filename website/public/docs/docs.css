@@ -105,7 +105,31 @@ a{color:inherit;text-decoration:none}
   color:var(--ink);
   background:var(--bg-hover);
 }
+/* Smooth theme switch transitions */
+:root{
+  view-transition-name:root;
+}
+::view-transition-old(root),
+::view-transition-new(root){
+  animation-duration:.24s;
+  animation-timing-function:cubic-bezier(.22,.61,.36,1);
+}
+body,
+.docs-header,
+.docs-sidebar,
+.sidebar-nav a,
+.doc-card,
+.docs-pager a,
+.docs-table th,
+.docs-content code,
+.code-block,
+.code-block-bar,
+.docs-top-cta{
+  transition:background-color .22s ease,color .22s ease,border-color .22s ease;
+}
+
 .theme-toggle{
+  position:relative;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -118,15 +142,38 @@ a{color:inherit;text-decoration:none}
   background:transparent;
   color:var(--muted);
   cursor:pointer;
-  transition:color .14s ease,background-color .14s ease,border-color .14s ease;
+  overflow:hidden;
+  transition:color .16s ease,background-color .16s ease,border-color .16s ease;
 }
 .theme-toggle:hover{
   color:var(--ink);
   background:var(--bg-hover);
 }
-.theme-toggle .icon-sun{display:none}
-:root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
-:root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+.theme-toggle svg{
+  position:absolute;
+  transition:transform .32s cubic-bezier(.16,1,.3,1),opacity .22s ease;
+}
+.theme-toggle .icon-moon{
+  opacity:1;
+  transform:rotate(0deg) scale(1);
+}
+.theme-toggle .icon-sun{
+  opacity:0;
+  transform:rotate(-75deg) scale(.6);
+}
+:root[data-theme="dark"] .theme-toggle .icon-moon{
+  opacity:0;
+  transform:rotate(75deg) scale(.6);
+}
+:root[data-theme="dark"] .theme-toggle .icon-sun{
+  opacity:1;
+  transform:rotate(0deg) scale(1);
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),
+  ::view-transition-new(root){animation:none!important}
+  .theme-toggle svg{transition:none!important}
+}
 
 .lang-link{
   font-size:13px!important;
