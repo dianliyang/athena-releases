@@ -481,6 +481,9 @@ async function showLatestRelease() {
   const release = await response.json()
   if (release.draft || release.prerelease || !/^v\d+\.\d+\.\d+$/.test(release.tag_name)) return
   const version = release.tag_name.slice(1)
+  // A cached GitHub response can briefly trail the deployed download links.
+  const bundled = document.getElementById('arm64').href.match(/\/download\/v(\d+\.\d+\.\d+)\//)?.[1]
+  if (bundled && version.localeCompare(bundled, 'en', { numeric: true }) < 0) return
   const urls = {}
   for (const arch of ['arm64', 'x64']) {
     const name = `Athena-${version}-mac-${arch}.dmg`
