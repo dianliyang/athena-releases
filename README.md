@@ -2,13 +2,20 @@
 
 Plan your semester around classes, assignments, reading, and workouts. Athena keeps your workspace on your Mac.
 
-[Explore Athena](https://athena.oili.dev) · [Browse releases](https://github.com/dianliyang/athena/releases)
+[Explore Athena](https://athena.oili.dev) · [Documentation](https://athena.oili.dev/docs/) · [Browse releases](https://github.com/dianliyang/athena-releases/releases)
 
 ## Install
 
-1. Check **Apple menu → About This Mac**. Athena 1.0 requires Apple silicon and macOS 12 or later.
-2. Open the latest release and download the file ending in `-mac-arm64.dmg` under **Assets**.
-3. Open the disk image, drag Athena into Applications, then eject the disk image.
-4. Launch Athena from Applications.
+On macOS 12 or later, install with Homebrew.
+
+```sh
+brew install --cask dianliyang/tap/athena
+```
+
+Or check **Apple menu → About This Mac** and choose the matching [latest installer](https://github.com/dianliyang/athena-releases/releases/latest). Use `arm64` for Apple silicon or `x64` for Intel.
+
+Open the disk image, drag Athena into Applications, eject the disk image and launch Athena.
+
+[Privacy](https://athena.oili.dev/privacy) · [Terms of Use](https://athena.oili.dev/terms)
 
 This repository contains release notes and Mac installers. The automatically generated source archives contain only the files in this distribution repository.

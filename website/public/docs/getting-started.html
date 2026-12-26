@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started — Athena Docs</title>
+<meta name="description" content="Install Athena on Intel and Apple silicon Macs and verify the signed DMG.">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="module" src="/docs/docs.js"></script>
+</head>
+<body>
+<header class="docs-header">
+  <div class="docs-header-inner">
+    <a class="docs-brand" href="/">
+      <img src="/icon.png" width="24" height="24" alt="">
+      <span>Athena</span>
+      <span class="sep">/</span>
+      <span class="section">Docs</span>
+    </a>
+    <nav class="docs-top-nav" aria-label="Site navigation">
+      <a href="/">Home</a>
+      <a href="https://github.com/dianliyang/athena-releases/releases">Releases</a>
+      <a class="docs-top-cta" href="/#download">Download</a>
+      <button id="docs-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="docs-sidebar">Menu</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation">
+    <div class="nav-group">
+      <div class="nav-group-label">Guide</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/">Overview</a>
+        <a href="/docs/getting-started.html" aria-current="page">Getting Started</a>
+        <a href="/docs/features.html">Workspace</a>
+      </nav>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Extend &amp; Sync</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/mcp.html">MCP Server</a>
+        <a href="/docs/integrations.html">Storage &amp; Sync</a>
+        <a href="/docs/updates.html">Updates</a>
+      </nav>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">About Athena</div>
+      <nav class="sidebar-nav">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms of Use</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="docs-content">
+    <div class="breadcrumb"><a href="/docs/">Docs</a> <span>/</span> <span>Getting Started</span></div>
+    <h1>Getting Started</h1>
+    <p class="docs-lead">Install Athena on an Intel or Apple silicon Mac running macOS 12 Monterey or later.</p>
+
+    <h2>Requirements</h2>
+    <ul>
+      <li><strong>Chip:</strong> Apple silicon or Intel</li>
+      <li><strong>OS:</strong> macOS 12 Monterey or later</li>
+    </ul>
+
+    <h2>Install with Homebrew</h2>
+    <p>Run this command in Terminal. The Athena tap selects the installer for your Mac.</p>
+    <div class="code-block">
+      <div class="code-block-bar"><span>Terminal</span><button class="code-copy" type="button">Copy</button></div>
+      <pre><code>brew install --cask dianliyang/tap/athena</code></pre>
+    </div>
+    <h2>Install from a disk image</h2>
+    <ol>
+      <li>Check Apple menu → About This Mac. Download <code>arm64</code> for an Apple chip or <code>x64</code> for an Intel processor from <a href="/#download">athena.oili.dev</a> or <a href="https://github.com/dianliyang/athena-releases/releases">GitHub Releases</a>.</li>
+      <li>Open the DMG and drag <strong>Athena.app</strong> into <strong>Applications</strong>.</li>
+      <li>Eject the disk image and launch Athena from Applications.</li>
+    </ol>
+    <p>Release builds are signed with Developer ID and notarized by Apple.</p>
+
+    <h2>Verify checksum</h2>
+    <p>Each release includes a <code>.sha256</code> file. Download the matching checksum into the same folder as the DMG. In Terminal, open that folder and run the command below, replacing the version and architecture with yours. Look for <strong>OK</strong>.</p>
+    <div class="code-block">
+      <div class="code-block-bar">
+        <span>Terminal</span>
+        <button class="code-copy" type="button">Copy</button>
+      </div>
+      <pre><code>shasum -a 256 -c Athena-1.1.0-mac-arm64.dmg.sha256</code></pre>
+    </div>
+
+    <h2>First launch</h2>
+    <ul>
+      <li><strong>Settings → General:</strong> Set language, timezone, 12h/24h format, and commute buffer.</li>
+      <li><strong>Settings → Appearance:</strong> Choose theme, font, color scheme, and app icon.</li>
+      <li><strong>Studies:</strong> Add courses and attach recurring schedules to populate your calendar.</li>
+    </ul>
+
+    <nav class="docs-pager" aria-label="Pagination">
+      <a href="/docs/">
+        <span class="pager-dir">Previous</span>
+        <span class="pager-title">← Overview</span>
+      </a>
+      <a class="next" href="/docs/features.html">
+        <span class="pager-dir">Next</span>
+        <span class="pager-title">Workspace →</span>
+      </a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

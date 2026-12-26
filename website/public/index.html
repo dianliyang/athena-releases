@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athena — Semester workspace for Mac</title>
+<meta name="description" content="Courses, readings, workouts, and schedules in one local-first Mac app with a built-in MCP server.">
+<meta name="theme-color" content="#fbfbfa">
+<link rel="canonical" href="https://athena.oili.dev/">
+<link rel="icon" href="/icon.png">
+<meta property="og:title" content="Athena — Semester workspace for Mac">
+<meta property="og:description" content="Courses, readings, workouts, and schedules in one local-first Mac app.">
+<meta property="og:image" content="https://athena.oili.dev/overview.webp">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top">
+      <img src="/icon.png" width="22" height="22" alt="">
+      <span>Athena</span>
+    </a>
+    <div class="topbar-date" id="live-date" aria-hidden="true">Mac · Apple silicon and Intel</div>
+    <nav class="topnav" aria-label="Primary">
+      <a href="#day">Day</a>
+      <a href="#specs">Specs</a>
+      <a href="/docs/">Docs</a>
+      <a class="topnav-dl" id="header-download" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="opening">
+    <div class="container opening-inner">
+      <h1 class="display">
+        <span class="ink">Plan the term.</span>
+        <span class="mute">Keep the day.</span>
+      </h1>
+      <p class="subtitle">Courses, readings, workouts, and schedules in one local-first Mac app.</p>
+      <div class="cta-row">
+        <a class="dl-btn" id="hero-download" href="#download">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.2 12.6c0-2 1.1-3.5 2.8-4.5-1-1.4-2.6-2.3-4.4-2.3-1.9-.2-3.6 1.1-4.4 1.1-.9 0-2.3-1.1-3.8-1-2 .1-3.9 1.2-5 3.2-2.1 3.8-.5 9.2 1.5 12 1 1.4 2.1 2.7 3.6 2.6 1.4 0 2-1 3.9-1 1.8 0 2.4 1 4 1s2.7-1.4 3.6-2.8c.8-1 1.3-2.2 1.7-3.4-2.2-1-3.5-2.8-3.5-4.9zM14.4 4c.9-1.1 1.5-2.6 1.3-4-1.3.1-2.9 1-3.8 2-.8.9-1.5 2.4-1.3 3.8 1.5.1 2.9-.7 3.8-1.8z"/></svg>
+          <span id="hero-download-label">Download for Mac</span>
+        </a>
+        <a class="quiet-link" href="/docs/">Documentation</a>
+      </div>
+      <p class="version-line" id="hero-meta">macOS 12 or later · Apple silicon and Intel</p>
+    </div>
+  </section>
+
+  <section class="stage" id="views" aria-label="Application preview">
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="container">
+      <div class="window" tabindex="0" aria-label="Athena window preview. Use left and right arrow keys to switch views.">
+        <div class="window-chrome" aria-hidden="true">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="window-label" id="window-label">Overview</span>
+          <span class="window-keys">← →</span>
+        </div>
+        <div class="window-screen">
+          <img id="app-screen" src="/overview.webp" width="2000" height="1290" alt="Athena Overview with sample data">
+          <button class="hotspot" data-app-view="overview" aria-label="Show Overview"></button>
+          <button class="hotspot" data-app-view="calendar" aria-label="Show Calendar"></button>
+          <button class="hotspot" data-app-view="profile" aria-label="Show Profile"></button>
+          <button class="hotspot" data-app-view="studies" aria-label="Show Studies"></button>
+          <button class="hotspot" data-app-view="workouts" aria-label="Show Workouts"></button>
+          <button class="hotspot" data-app-view="reading" aria-label="Show Readings"></button>
+          <button class="hotspot" data-app-view="plugin" aria-label="Show Extensions"></button>
+          <button class="hotspot" data-app-view="settings" aria-label="Show Settings"></button>
+          <a class="hotspot help-link" href="/docs/" aria-label="Help"></a>
+        </div>
+      </div>
+
+      <div class="ruler-nav">
+        <div class="ruler-tabs" role="tablist" aria-label="Workspace views">
+          <span class="ruler-indicator" id="ruler-indicator" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" data-view="overview" data-caption="See your current session, upcoming commitments and tasks.">Overview</button>
+          <button role="tab" aria-selected="false" data-view="calendar" data-caption="Review the day, week or month across all your activities.">Calendar</button>
+          <button role="tab" aria-selected="false" data-view="profile" data-caption="Review your credits and learning profile.">Profile</button>
+          <button role="tab" aria-selected="false" data-view="studies" data-caption="Organize courses, schedules, assignments and notes.">Studies</button>
+          <button role="tab" aria-selected="false" data-view="workouts" data-caption="Plan training alongside classes and track completed sessions.">Workouts</button>
+          <button role="tab" aria-selected="false" data-view="reading" data-caption="Keep assigned chapters and papers in due-date order.">Readings</button>
+          <button role="tab" aria-selected="false" data-view="plugin" data-caption="Connect a trusted MCP client to your local workspace.">Extensions</button>
+          <button role="tab" aria-selected="false" data-view="settings" data-caption="Choose your language, time zone and preferences.">Settings</button>
+        </div>
+        <p class="ruler-caption" id="caption" aria-live="polite">See your current session, upcoming commitments and tasks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="day-section" id="day" aria-label="Interactive daily schedule">
+    <div class="container">
+      <div class="section-intro">
+        <h2>Everything shares one clock.</h2>
+        <p>Scrub across a day to see how lectures, readings, and training coexist on a single timeline.</p>
+      </div>
+
+      <div class="day-instrument">
+        <div class="day-header">
+          <div class="day-readout">
+            <span class="day-time" id="scrub-time">09:20</span>
+            <span class="day-status" id="scrub-status">Live</span>
+          </div>
+          <div class="day-meta" id="scrub-active-title">Linear Algebra · Room 104</div>
+        </div>
+
+        <div class="timeline-wrap" id="timeline-wrap">
+          <div class="timeline-ticks" aria-hidden="true">
+            <span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+          </div>
+          <div class="timeline-track" id="timeline-track">
+            <div class="timeline-needle" id="timeline-needle" aria-hidden="true">
+              <span class="needle-dot"></span>
+            </div>
+            <button type="button" class="block block-cobalt" data-block="0" style="left:8.333%;width:12.5%" aria-label="Linear Algebra, 09:00 to 10:30">
+              <span class="block-title">Linear Algebra</span>
+            </button>
+            <button type="button" class="block block-amber" data-block="1" style="left:33.333%;width:12.5%" aria-label="Cognitive Science lab, 12:00 to 13:30">
+              <span class="block-title">Cognitive Science</span>
+            </button>
+            <button type="button" class="block block-rose" data-block="2" style="left:50%;width:10.417%" aria-label="Ways of Seeing reading, 14:00 to 15:15">
+              <span class="block-title">Ways of Seeing</span>
+            </button>
+            <button type="button" class="block block-emerald" data-block="3" style="left:66.667%;width:12.5%" aria-label="Lap swimming, 16:00 to 17:30">
+              <span class="block-title">Lap swimming</span>
+            </button>
+          </div>
+          <input type="range" id="day-scrubber" class="scrubber-input" min="480" max="1200" step="5" value="560" aria-label="Scrub time of day between 08:00 and 20:00">
+        </div>
+
+        <div class="inspector">
+          <div class="inspector-cell">
+            <span class="cell-label">Kind</span>
+            <span class="cell-value" id="ins-kind">Lecture · MTH 101</span>
+          </div>
+          <div class="inspector-cell">
+            <span class="cell-label">Time</span>
+            <span class="cell-value" id="ins-time">09:00 – 10:30</span>
+          </div>
+          <div class="inspector-cell">
+            <span class="cell-label">Location</span>
+            <span class="cell-value" id="ins-location">Room 104</span>
+          </div>
+          <div class="inspector-cell">
+            <span class="cell-label">Next</span>
+            <span class="cell-value" id="ins-next">Problem set 4 · Oct 16</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="two-up" id="specs">
+    <div class="container two-up-grid">
+      <div class="spec-col">
+        <h2>Built local-first.</h2>
+        <dl class="spec-list">
+          <div><dt>Storage</dt><dd>SQLite on disk</dd></div>
+          <div><dt>Location</dt><dd><code>~/Library/Application Support/Athena</code></dd></div>
+          <div><dt>Offline</dt><dd>Full workspace &amp; PDFs</dd></div>
+          <div><dt>Export</dt><dd>Portable JSON snapshots</dd></div>
+          <div><dt>Integrations</dt><dd>Google Calendar · Drive · GitHub</dd></div>
+          <div><dt>Languages</dt><dd>9 built-in locales</dd></div>
+          <div><dt>Updates</dt><dd>In-app check · Signed DMG · Homebrew</dd></div>
+        </dl>
+      </div>
+
+      <div class="mcp-col" id="mcp">
+        <div class="mcp-head">
+          <h2>Local MCP server.</h2>
+          <a class="quiet-link" href="/docs/mcp.html">Setup guide</a>
+        </div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="terminal-tabs" role="tablist" aria-label="MCP client">
+              <button role="tab" aria-selected="true" data-client="claude-code">Claude Code</button>
+              <button role="tab" aria-selected="false" data-client="claude-desktop">Claude Desktop</button>
+              <button role="tab" aria-selected="false" data-client="codex">Codex</button>
+            </div>
+            <button class="copy-btn" id="copy-snippet" type="button">Copy</button>
+          </div>
+          <pre><code id="mcp-snippet">claude mcp add athena \
+  -e ATHENA_USER_DATA_DIR="$HOME/Library/Application Support/Athena" \
+  -e ELECTRON_RUN_AS_NODE=1 \
+  -- /Applications/Athena.app/Contents/MacOS/Athena \
+  /Applications/Athena.app/Contents/Resources/app.asar/dist-electron/mcp-server.js</code></pre>
+        </div>
+        <p class="mcp-foot">Enable in Extensions → MCP. Reads and writes sync live to the open window over local stdio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="index-section" id="reference">
+    <div class="container index-grid">
+      <div>
+        <h2>Documentation</h2>
+        <nav class="toc" aria-label="Documentation index">
+          <a href="/docs/getting-started.html"><span class="toc-num">01</span><span class="toc-name">Getting Started</span><span class="toc-arrow">→</span></a>
+          <a href="/docs/features.html"><span class="toc-num">02</span><span class="toc-name">Workspace</span><span class="toc-arrow">→</span></a>
+          <a href="/docs/mcp.html"><span class="toc-num">03</span><span class="toc-name">MCP Server</span><span class="toc-arrow">→</span></a>
+          <a href="/docs/integrations.html"><span class="toc-num">04</span><span class="toc-name">Storage &amp; Sync</span><span class="toc-arrow">→</span></a>
+          <a href="/docs/updates.html"><span class="toc-num">05</span><span class="toc-name">Updates</span><span class="toc-arrow">→</span></a>
+        </nav>
+      </div>
+
+      <div>
+        <h2>Questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Which Macs can run Athena?</summary>
+            <p>Apple silicon and Intel Macs running macOS 12 Monterey or later.</p>
+          </details>
+          <details>
+            <summary>Is my data uploaded anywhere?</summary>
+            <p>Athena stores your workspace locally. Backups, connected accounts, links and MCP clients can share data. See the <a href="/privacy">privacy notice</a>.</p>
+          </details>
+          <details>
+            <summary>How do updates work?</summary>
+            <p>Open Settings → General and click Check for Updates. Replacing Athena.app leaves your local database intact.</p>
+          </details>
+          <details>
+            <summary>Can I verify the installer?</summary>
+            <p>Yes. Builds are signed with Developer ID, notarized by Apple, and published with SHA-256 checksums.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="download">
+    <div class="atmosphere atmosphere-bottom" aria-hidden="true"></div>
+    <div class="container closing-inner">
+      <img src="/icon.png" width="68" height="68" alt="">
+      <h2>Athena for Mac</h2>
+      <p id="availability">Apple silicon and Intel · macOS 12 or later</p>
+      <div class="cta-row">
+        <a class="dl-btn" id="arm64" href="https://github.com/dianliyang/athena-releases/releases/download/v1.1.0/Athena-1.1.0-mac-arm64.dmg">Apple silicon DMG</a>
+        <a class="dl-btn" id="x64" href="https://github.com/dianliyang/athena-releases/releases/download/v1.1.0/Athena-1.1.0-mac-x64.dmg">Intel DMG</a>
+      </div>
+      <p class="brew">Or install with Homebrew<br><code>brew install --cask dianliyang/tap/athena</code></p>
+      <div class="release-links">
+        <a id="notes" href="https://github.com/dianliyang/athena-releases/releases/latest">Release notes and SHA-256 checksums</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>Athena</span>
+    <div class="footer-links">
+      <a href="/docs/">Docs</a>
+      <a href="https://github.com/dianliyang/athena-releases/releases">Releases</a>
+      <a href="https://github.com/dianliyang/athena-releases">GitHub</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms of Use</a>
+      <a href="#top">Top</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Server — Athena Docs</title>
+<meta name="description" content="Connect Claude Code, Claude Desktop, and Codex to Athena over stdio MCP.">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="module" src="/docs/docs.js"></script>
+</head>
+<body>
+<header class="docs-header">
+  <div class="docs-header-inner">
+    <a class="docs-brand" href="/">
+      <img src="/icon.png" width="24" height="24" alt="">
+      <span>Athena</span>
+      <span class="sep">/</span>
+      <span class="section">Docs</span>
+    </a>
+    <nav class="docs-top-nav" aria-label="Site navigation">
+      <a href="/">Home</a>
+      <a href="https://github.com/dianliyang/athena-releases/releases">Releases</a>
+      <a class="docs-top-cta" href="/#download">Download</a>
+      <button id="docs-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="docs-sidebar">Menu</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation">
+    <div class="nav-group">
+      <div class="nav-group-label">Guide</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/">Overview</a>
+        <a href="/docs/getting-started.html">Getting Started</a>
+        <a href="/docs/features.html">Workspace</a>
+      </nav>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Extend &amp; Sync</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/mcp.html" aria-current="page">MCP Server</a>
+        <a href="/docs/integrations.html">Storage &amp; Sync</a>
+        <a href="/docs/updates.html">Updates</a>
+      </nav>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">About Athena</div>
+      <nav class="sidebar-nav">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms of Use</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="docs-content">
+    <div class="breadcrumb"><a href="/docs/">Docs</a> <span>/</span> <span>MCP Server</span></div>
+    <h1>MCP Server</h1>
+    <p class="docs-lead">Connect Claude Code, Claude Desktop, or Codex to your local Athena workspace over stdio with live UI sync.</p>
+
+    <h2>Enable the server</h2>
+    <ol>
+      <li>Open <strong>Extensions → MCP</strong> in Athena.</li>
+      <li>Toggle <strong>Enable MCP Server</strong> on.</li>
+      <li>Copy the generated snippet for your client. External edits refresh the open Athena window automatically.</li>
+    </ol>
+
+    <h2>Claude Code</h2>
+    <div class="code-block">
+      <div class="code-block-bar">
+        <span>Terminal</span>
+        <button class="code-copy" type="button">Copy</button>
+      </div>
+      <pre><code>claude mcp add athena \
+  -e ATHENA_USER_DATA_DIR="$HOME/Library/Application Support/Athena" \
+  -e ELECTRON_RUN_AS_NODE=1 \
+  -- /Applications/Athena.app/Contents/MacOS/Athena \
+  /Applications/Athena.app/Contents/Resources/app.asar/dist-electron/mcp-server.js</code></pre>
+    </div>
+
+    <h2>Claude Desktop</h2>
+    <p>Add to <code>~/Library/Application Support/Claude/claude_desktop_config.json</code>:</p>
+    <div class="code-block">
+      <div class="code-block-bar">
+        <span>claude_desktop_config.json</span>
+        <button class="code-copy" type="button">Copy</button>
+      </div>
+      <pre><code>{
+  "mcpServers": {
+    "athena": {
+      "command": "/Applications/Athena.app/Contents/MacOS/Athena",
+      "args": [
+        "/Applications/Athena.app/Contents/Resources/app.asar/dist-electron/mcp-server.js"
+      ],
+      "env": {
+        "ATHENA_USER_DATA_DIR": "/Users/&lt;you&gt;/Library/Application Support/Athena",
+        "ELECTRON_RUN_AS_NODE": "1"
+      }
+    }
+  }
+}</code></pre>
+    </div>
+
+    <h2>Codex</h2>
+    <div class="code-block">
+      <div class="code-block-bar">
+        <span>Terminal</span>
+        <button class="code-copy" type="button">Copy</button>
+      </div>
+      <pre><code>codex mcp add athena \
+  --env ATHENA_USER_DATA_DIR="$HOME/Library/Application Support/Athena" \
+  --env ELECTRON_RUN_AS_NODE=1 \
+  -- /Applications/Athena.app/Contents/MacOS/Athena \
+  /Applications/Athena.app/Contents/Resources/app.asar/dist-electron/mcp-server.js</code></pre>
+    </div>
+
+    <h2>Available tools</h2>
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Group</th>
+          <th>Operations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Overview</strong></td><td><code>athena_get_overview</code>, <code>athena_get_agenda</code>, <code>athena_get_analytics</code>, <code>athena_search</code></td></tr>
+        <tr><td><strong>Studies</strong></td><td>CRUD courses, update syllabi, upsert/complete tasks, add resources, append notes</td></tr>
+        <tr><td><strong>Readings</strong></td><td>CRUD readings, complete reading, append reading notes</td></tr>
+        <tr><td><strong>Workouts</strong></td><td>CRUD workout plans</td></tr>
+        <tr><td><strong>Schedules &amp; Sessions</strong></td><td>CRUD schedules and sessions, batch-update sessions</td></tr>
+        <tr><td><strong>Routines &amp; Export</strong></td><td>CRUD routines, export full workspace payload</td></tr>
+      </tbody>
+    </table>
+
+    <nav class="docs-pager" aria-label="Pagination">
+      <a href="/docs/features.html">
+        <span class="pager-dir">Previous</span>
+        <span class="pager-title">← Workspace</span>
+      </a>
+      <a class="next" href="/docs/integrations.html">
+        <span class="pager-dir">Next</span>
+        <span class="pager-title">Storage &amp; Sync →</span>
+      </a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg viewBox="0 0 1600 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fffaf7"/><stop offset=".37" stop-color="#ffe2cf"/><stop offset=".65" stop-color="#ffab98"/><stop offset="1" stop-color="#fffaf7"/></linearGradient>
+<linearGradient id="a" x2=".16" y2="1"><stop stop-color="#ffae49"/><stop offset=".42" stop-color="#ff586d"/><stop offset="1" stop-color="#b984fc"/></linearGradient>
+<linearGradient id="b" x1="1" y1="0" x2=".82" y2="1"><stop stop-color="#ffa371"/><stop offset=".37" stop-color="#fc4669"/><stop offset=".81" stop-color="#ca4ab5"/><stop offset="1" stop-color="#a660e3"/></linearGradient>
+<linearGradient id="c" x2="0" y2="1"><stop stop-color="#fd7997"/><stop offset=".5" stop-color="#df7de7"/><stop offset="1" stop-color="#fffaf7"/></linearGradient>
+<linearGradient id="d" x2="0" y2="1"><stop stop-color="#a477e7"/><stop offset="1" stop-color="#fffaf7"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+<path fill="url(#a)" d="M0 139C230 153 240 455 811 470S1364 229 1600 171V900H0Z"/>
+<path fill="url(#b)" d="M0 192C267 372 248 611 805 585S1388 271 1600 210V900H0Z"/>
+<path fill="url(#c)" d="M0 558C280 503 548 105 864 457S1302 689 1600 367V900H0Z"/>
+<path fill="url(#d)" d="M0 664Q325 322 747 564T1600 540V900H0Z"/>
+<path filter="url(#grain)" opacity=".15" d="M0 0h1600v900H0z"/>
+</svg>

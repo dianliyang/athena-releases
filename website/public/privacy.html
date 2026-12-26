@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Athena</title>
+<meta name="description" content="Athena keeps your workspace on your Mac. You can plan your day without an Athena account.">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="module" src="/docs/docs.js"></script>
+</head>
+<body>
+<header class="docs-header">
+  <div class="docs-header-inner">
+    <a class="docs-brand" href="/">
+      <img src="/icon.png" width="24" height="24" alt="">
+      <span>Athena</span>
+      <span class="sep">/</span>
+      <span class="section">Docs</span>
+    </a>
+    <nav class="docs-top-nav" aria-label="Site navigation">
+      <a href="/">Home</a>
+      <a href="https://github.com/dianliyang/athena-releases/releases">Releases</a>
+      <a class="docs-top-cta" href="/#download">Download</a>
+      <button id="docs-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="docs-sidebar">Menu</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation">
+    <div class="nav-group">
+      <div class="nav-group-label">Guide</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/">Overview</a>
+        <a href="/docs/getting-started.html">Getting Started</a>
+        <a href="/docs/features.html">Workspace</a>
+      </nav>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Extend &amp; Sync</div>
+      <nav class="sidebar-nav">
+        <a href="/docs/mcp.html">MCP Server</a>
+        <a href="/docs/integrations.html">Storage &amp; Sync</a>
+        <a href="/docs/updates.html">Updates</a>
+      </nav>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">About Athena</div>
+      <nav class="sidebar-nav">
+        <a href="/privacy" aria-current="page">Privacy</a>
+        <a href="/terms">Terms of Use</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="docs-content">
+    <div class="breadcrumb">Athena / Updated December 26, 2026</div>
+    <h1>Privacy</h1>
+    <p class="docs-lead">Athena keeps your workspace on your Mac. You can plan your day without an Athena account.</p>
+    <h2>On your Mac</h2>
+    <p>Courses, readings, workouts, schedules and session history live in a local SQLite database. Athena also keeps preferences, browser data and connection information on your device. Protect your Mac and any JSON exports you create. Anyone with access to an export can read its contents.</p>
+    <h2>When data leaves your Mac</h2>
+    <ul>
+      <li>Calendar sync sends event details to Google Calendar. Drive backups send workspace snapshots to your Google Drive. GitHub connections retrieve account and repository information within the access you grant.</li>
+      <li>Sending material to Kindle passes the document and delivery addresses through your configured mail provider and the receiving service.</li>
+      <li>Opening links or hovering for previews can load remote pages. Site icons can send a domain name to DuckDuckGo. Looking up papers can send identifiers to arXiv.</li>
+      <li>A connected MCP client can read and change workspace records. It may send tool results to an AI provider under its own settings. Review those settings before connecting.</li>
+    </ul>
+    <h2>Website and updates</h2>
+    <p>Cloudflare serves this site. The download page and in-app update check request release information from GitHub, which also hosts the installers. These services receive network details such as your IP address and the requested URL. The tour uses fictional records. See the privacy notices for <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>.</p>
+    <h2>Managing your data</h2>
+    <p>Export a copy in Settings → Storage. Disconnect accounts in Settings and revoke access with the provider. Disable the MCP server in Extensions and remove its configuration from your client. These steps do not delete copies a provider already holds.</p>
+    <p>Removing the app leaves its data folder in place. To remove the local workspace, quit Athena and any MCP clients, then remove <code>~/Library/Application Support/Athena</code> only after saving anything you want to keep. Delete separate exports and remote backups where you saved them.</p>
+    <h2>Questions</h2>
+    <p>Contact the maintainer through <a href="https://github.com/dianliyang/athena-releases/issues">Athena on GitHub</a>. Issues are public. Keep personal information, credentials and workspace files out of your post.</p>
+  </main>
+</div>
+</body>
+</html>
